@@ -1,0 +1,242 @@
+schema = 2
+id = "io.github.dasemu.glitch"
+name = "Glitch"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+source = "https://github.com/Dasemu/glitch"
+summary = "Slice shift, RGB split, pixel sort and scanlines, each switched on and off on its own"
+apps = ["effectcraft", "photocraft"]
+
+[[contribution]]
+id = "glitch"
+kind = "effect"
+contract = "raster.filter@1.0"
+label = "Glitch"
+category = "Stylize"
+module = "glitch.wasm"
+permissions = []
+
+[contribution.form]
+schema = 1
+key = "glitch"
+title = "Glitch"
+
+[contribution.form.preview]
+enabled = true
+compare = true
+
+# Slices -------------------------------------------------------------------
+[[contribution.form.params]]
+key = "slices_section"
+label = "Slices"
+[contribution.form.params.kind]
+type = "section"
+
+[[contribution.form.params]]
+key = "slices"
+label = "Shift slices"
+[contribution.form.params.kind]
+type = "bool"
+default = true
+
+[[contribution.form.params]]
+key = "slice_height"
+label = "Slice height"
+unit = "pixels"
+visible_when = { eq = { key = "slices", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 24
+min = 2
+max = 200
+
+[[contribution.form.params]]
+key = "slice_amount"
+label = "Slices shifted"
+unit = "percent"
+visible_when = { eq = { key = "slices", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 30
+min = 0
+max = 100
+
+[[contribution.form.params]]
+key = "slice_shift"
+label = "Largest shift"
+unit = "pixels"
+visible_when = { eq = { key = "slices", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 40
+min = 0
+max = 400
+
+# RGB split ----------------------------------------------------------------
+[[contribution.form.params]]
+key = "split_section"
+label = "RGB split"
+[contribution.form.params.kind]
+type = "section"
+
+[[contribution.form.params]]
+key = "split"
+label = "Split channels"
+[contribution.form.params.kind]
+type = "bool"
+default = true
+
+[[contribution.form.params]]
+key = "split_distance"
+label = "Distance"
+unit = "pixels"
+visible_when = { eq = { key = "split", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 6
+min = 0
+max = 100
+
+[[contribution.form.params]]
+key = "split_angle"
+label = "Direction"
+unit = "degrees"
+visible_when = { eq = { key = "split", value = true } }
+[contribution.form.params.kind]
+type = "angle"
+default = 0
+
+# Pixel sort ---------------------------------------------------------------
+[[contribution.form.params]]
+key = "sort_section"
+label = "Pixel sort"
+[contribution.form.params.kind]
+type = "section"
+
+[[contribution.form.params]]
+key = "sort"
+label = "Sort pixels"
+[contribution.form.params.kind]
+type = "bool"
+default = false
+
+[[contribution.form.params]]
+key = "sort_direction"
+label = "Direction"
+visible_when = { eq = { key = "sort", value = true } }
+[contribution.form.params.kind]
+type = "choice"
+default = "horizontal"
+options = [{ id = "horizontal", label = "Horizontal" }, { id = "vertical", label = "Vertical" }]
+
+[[contribution.form.params]]
+key = "sort_low"
+label = "Darkest sorted"
+unit = "percent"
+visible_when = { eq = { key = "sort", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 25
+min = 0
+max = 100
+
+[[contribution.form.params]]
+key = "sort_high"
+label = "Brightest sorted"
+unit = "percent"
+visible_when = { eq = { key = "sort", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 80
+min = 0
+max = 100
+
+[[contribution.form.params]]
+key = "sort_length"
+label = "Longest run"
+unit = "pixels"
+visible_when = { eq = { key = "sort", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 200
+min = 4
+max = 2000
+
+[[contribution.form.params]]
+key = "sort_reverse"
+label = "Bright first"
+visible_when = { eq = { key = "sort", value = true } }
+[contribution.form.params.kind]
+type = "bool"
+default = false
+
+# Scanlines ----------------------------------------------------------------
+[[contribution.form.params]]
+key = "scan_section"
+label = "Scanlines"
+[contribution.form.params.kind]
+type = "section"
+
+[[contribution.form.params]]
+key = "scan"
+label = "Scanlines"
+[contribution.form.params.kind]
+type = "bool"
+default = true
+
+[[contribution.form.params]]
+key = "scan_spacing"
+label = "Spacing"
+unit = "pixels"
+visible_when = { eq = { key = "scan", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 4
+min = 2
+max = 40
+
+[[contribution.form.params]]
+key = "scan_strength"
+label = "Darkness"
+unit = "percent"
+visible_when = { eq = { key = "scan", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 35
+min = 0
+max = 100
+
+# Variation ----------------------------------------------------------------
+[[contribution.form.params]]
+key = "variation_section"
+label = "Variation"
+[contribution.form.params.kind]
+type = "section"
+
+[[contribution.form.params]]
+key = "variation"
+label = "Pattern"
+help = "Another number gives another arrangement of slices."
+[contribution.form.params.kind]
+type = "int"
+default = 0
+min = 0
+max = 9999
+
+[[contribution.form.params]]
+key = "animate"
+label = "Change over time"
+help = "In EffectCraft, pick a new arrangement several times a second."
+[contribution.form.params.kind]
+type = "bool"
+default = false
+
+[[contribution.form.params]]
+key = "rate"
+label = "Changes per second"
+visible_when = { eq = { key = "animate", value = true } }
+[contribution.form.params.kind]
+type = "range"
+default = 12
+min = 1
+max = 30

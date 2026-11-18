@@ -1,0 +1,22 @@
+[package]
+name = "glitch"
+version = "0.1.0"
+description = "Glitch effect for EffectCraft and PhotoCraft: slice shift, RGB split, pixel sort and scanlines."
+edition = "2024"
+rust-version = "1.90"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+craft-guest = { git = "https://github.com/arnav-hiwarkar/craft-extensions-plugin-beta", branch = "plugin-beta" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+# Standalone crate, not part of any workspace.
+[workspace]
