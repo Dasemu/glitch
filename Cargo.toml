@@ -1,6 +1,6 @@
 [package]
 name = "glitch"
-version = "0.1.0"
+version = "1.0.0"
 description = "Glitch effect for EffectCraft and PhotoCraft: slice shift, RGB split, pixel sort and scanlines."
 edition = "2024"
 rust-version = "1.90"
